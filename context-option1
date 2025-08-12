@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALJGSB Strategic Context - Board Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .crisis-alert {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+
+        .metric-card.crisis {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+        }
+
+        .metric-card.recovery {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #f0fff4, #e6ffe6);
+        }
+
+        .metric-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .metric-number.negative {
+            color: #e74c3c;
+        }
+
+        .metric-number.positive {
+            color: #27ae60;
+        }
+
+        .metric-label {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+
+        .factors-section {
+            margin-top: 40px;
+        }
+
+        .factors-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .factor-list {
+            list-style: none;
+        }
+
+        .factor-item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .factor-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .factor-item.crisis-factor {
+            border-left-color: #e74c3c;
+        }
+
+        .factor-item.recovery-factor {
+            border-left-color: #27ae60;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #e67e22;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>Arthur Lok Jack Global School of Business</h1>
+            <p>Strategic Context & Crisis Recovery - Board Overview</p>
+        </div>
+
+        <div class="content">
+            <div class="crisis-alert">
+                <h2>⚠️ EXISTENTIAL THREAT ADDRESSED</h2>
+                <p>The school faced nothing less than an existential crisis. Dramatic revenue declines threatened the institution's survival.</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card crisis">
+                    <div class="metric-number negative">-90%</div>
+                    <div class="metric-label">Graduate Enrollment Decline</div>
+                    <p>From 2,000+ students to current levels</p>
+                </div>
+
+                <div class="metric-card recovery">
+                    <div class="metric-number positive">+200%</div>
+                    <div class="metric-label">Undergraduate Growth</div>
+                    <p>New program showing strong momentum</p>
+                </div>
+
+                <div class="metric-card crisis">
+                    <div class="metric-number negative">50%</div>
+                    <div class="metric-label">Revenue Dependency</div>
+                    <p>Executive Education now equals Academic Programs</p>
+                </div>
+
+                <div class="metric-card recovery">
+                    <div class="metric-number positive">Break-even</div>
+                    <div class="metric-label">Financial Stability</div>
+                    <p>Gap between revenues and expenses closing</p>
+                </div>
+            </div>
+
+            <div class="factors-section">
+                <h2>Key Factors Behind the Crisis & Recovery</h2>
+                
+                <div class="factors-tabs">
+                    <button class="tab-button active" onclick="showTab('crisis')">Crisis Drivers</button>
+                    <button class="tab-button" onclick="showTab('recovery')">Recovery Factors</button>
+                </div>
+
+                <div id="crisis" class="tab-content active">
+                    <h3>What Led to the Crisis</h3>
+                    <ul class="factor-list">
+                        <li class="factor-item crisis-factor">
+                            <strong>GATE Programme Reduction:</strong> Government Assistance for Tuition Expenses was introduced then subsequently reduced, devastating enrollment
+                        </li>
+                        <li class="factor-item crisis-factor">
+                            <strong>Economic Impact:</strong> Faltering economy affected both prospective students and corporate training budgets
+                        </li>
+                        <li class="factor-item crisis-factor">
+                            <strong>Increased Competition:</strong> Other MBA schools offering virtual, hybrid formats with shorter timeframes and lower standards
+                        </li>
+                        <li class="factor-item crisis-factor">
+                            <strong>COVID-19 Disruption:</strong> Curtailment of face-to-face instruction disrupted traditional delivery methods
+                        </li>
+                        <li class="factor-item crisis-factor">
+                            <strong>Poor Strategic Decisions:</strong> 2000s management decisions drove up costs rather than securing independent revenue
+                        </li>
+                        <li class="factor-item crisis-factor">
+                            <strong>Market Shift:</strong> Apparent movement away from formal business education toward alternative learning
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="recovery" class="tab-content">
+                    <h3>How Recovery Began</h3>
+                    <ul class="factor-list">
+                        <li class="factor-item recovery-factor">
+                            <strong>Undergraduate Program Launch:</strong> New ALJGSB undergraduate business program attracting students
+                        </li>
+                        <li class="factor-item recovery-factor">
+                            <strong>GATE for Undergraduates:</strong> Government funding supporting new undergraduate programs
+                        </li>
+                        <li class="factor-item recovery-factor">
+                            <strong>Executive Education Growth:</strong> Improvements in executive education enrollment and revenue
+                        </li>
+                        <li class="factor-item recovery-factor">
+                            <strong>Diversified Revenue:</strong> Securing grants, research funding, and conference revenues
+                        </li>
+                        <li class="factor-item recovery-factor">
+                            <strong>Cost Management:</strong> Successful expense reduction to match revenue levels
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Why This Strategy Matters</h2>
+                <p>The school has stabilized but requires a transformational strategy to build sustainable revenue generation and ensure long-term viability. The current recovery is based on scrambling for alternative sources - not strategic positioning.</p>
+                <button class="cta-button" onclick="alert('Ready to explore the strategic solution!')">View Strategic Response →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Add click animation to metric cards
+        document.querySelectorAll('.metric-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
